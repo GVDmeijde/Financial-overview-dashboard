@@ -36,7 +36,7 @@ The multi-stage `Dockerfile` uses Node.js 24 Alpine to build the frontend, then 
 Run these commands from the **repository root in WSL**, with Docker Desktop's WSL integration enabled (or a working Docker Engine):
 
 ```sh
-docker build -t financial-dashboard:latest ./dashboard
+docker build -t financial-dashboard:latest -f dashboard/Dockerfile .
 mkdir -p import dashboard/data
 docker run --rm --name financial-dashboard-dev \
 	-p 127.0.0.1:8080:3000 \
@@ -49,7 +49,7 @@ Open **http://127.0.0.1:8080**. Both existing imports and saved categorization a
 
 This bind-mount example is useful for developing against existing host data. Stop it with `docker stop financial-dashboard-dev`. Keep the `127.0.0.1` binding: there is no authentication, and the API deliberately rejects non-local hostnames and cross-origin requests. Network hosting requires a separate security design, not just disabling the host checks. User deployment with named volumes is documented in the [user guide](../README.md#docker).
 
-Rebuild with `docker build --pull -t financial-dashboard:latest ./dashboard` to refresh the base image, and scan the resulting image before deployment. An earlier editor scan flagged four high-severity advisories for `node:24-alpine`; that is not a current clean security assessment. Alpine package updates were blocked in the original build environment by repository TLS certificate trust. Configure the appropriate trusted CA before using `apk` updates; never disable TLS verification.
+Rebuild with `docker build --pull -t financial-dashboard:latest -f dashboard/Dockerfile .` to refresh the base image, and scan the resulting image before deployment. An earlier editor scan flagged four high-severity advisories for `node:24-alpine`; that is not a current clean security assessment. Alpine package updates were blocked in the original build environment by repository TLS certificate trust. Configure the appropriate trusted CA before using `apk` updates; never disable TLS verification.
 
 Outside Docker, run `npm run build && npm start` to use the same production server on `127.0.0.1:3000`. `HOST` and `PORT` configure its listener; production assets are served only from `dist/`, and data directories retain their existing locations.
 

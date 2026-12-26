@@ -1,9 +1,10 @@
 FROM public.ecr.aws/docker/library/node:24-alpine AS build
 WORKDIR /app/dashboard
 
-COPY package.json package-lock.json ./
+# Build context is the repository root (docker build -f dashboard/Dockerfile .)
+COPY dashboard/package.json dashboard/package-lock.json ./
 RUN npm ci
-COPY . .
+COPY dashboard/ ./
 RUN npm run build && npm prune --omit=dev
 
 FROM public.ecr.aws/docker/library/node:24-alpine AS runtime

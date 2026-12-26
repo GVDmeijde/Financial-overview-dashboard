@@ -11,7 +11,7 @@ This is the **user guide** for running the dashboard, importing bank statements,
 From the repository root in WSL, with Docker available:
 
 ```sh
-docker build -t financial-dashboard:latest ./dashboard
+docker build -t financial-dashboard:latest -f dashboard/Dockerfile .
 docker run -d --name financial-dashboard \
 	--restart unless-stopped \
 	-p 127.0.0.1:8765:3000 \
