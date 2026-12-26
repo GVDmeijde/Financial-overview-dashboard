@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/node:24-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app/dashboard
 
 # Build context is the repository root (docker build -f dashboard/Dockerfile .)
@@ -7,7 +7,7 @@ RUN npm ci
 COPY dashboard/ ./
 RUN npm run build && npm prune --omit=dev
 
-FROM public.ecr.aws/docker/library/node:24-alpine AS runtime
+FROM node:24-alpine AS runtime
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 WORKDIR /app/dashboard
 
