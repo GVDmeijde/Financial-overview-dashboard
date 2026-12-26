@@ -25,6 +25,17 @@ jobs:
       id: gitversion
       uses: KingTechNL/githubactions/gitversion@main
 
+    - uses: docker/login-action@v2
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+    - name: Test Docker Hub metadata
+      continue-on-error: true
+      run: docker buildx imagetools inspect node:24-alpine
+    - name: Test Docker pull
+      continue-on-error: true
+      run: docker pull node:24-alpine
+
     ### Build and publish SimpleFileServer image to dockerhub
     - name: Build and push Docker image
       uses: KingTechNL/githubactions/publish-docker@feature/docker-build-parameters
