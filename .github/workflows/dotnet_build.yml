@@ -25,7 +25,6 @@ jobs:
       id: gitversion
       uses: KingTechNL/githubactions/gitversion@main
 
-
     ### Build and publish SimpleFileServer image to dockerhub
     - name: Build and push Docker image
       uses: KingTechNL/githubactions/publish-docker@feature/docker-build-parameters
